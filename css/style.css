@@ -1,0 +1,485 @@
+/* 1. CSS Reset: Menghapus jarak bawaan browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font dasar */
+    background-color: #fcfcfc;
+    color: #333;
+}
+
+/* 2. Styling Hero Section menggunakan Flexbox */
+/* 2. Styling Hero Section menggunakan Flexbox & Background Image */
+.hero-section {
+    width: 100%;
+    height: 100vh;
+    
+    /* Memanggil gambar dari folder assets */
+    background-image: url('../assets/images/hero-bg.jpeg');
+    background-size: cover; /* Memaksa foto menutupi seluruh layar tanpa merusak proporsi */
+    background-position: center; /* Memastikan bagian tengah foto selalu terlihat */
+    
+    position: relative; /* Penting untuk membuat lapisan overlay (gelap) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Membuat lapisan gelap transparan di atas foto agar teks terbaca */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Angka 0.5 adalah tingkat kegelapan (0 sampai 1) */
+    z-index: 1; /* Menaruh warna gelap ini selapis di atas foto */
+}
+
+/* Menaikkan posisi teks agar berada DI ATAS lapisan gelap */
+.hero-content {
+    position: relative;
+    z-index: 2; 
+    color: #ffffff; /* Mengubah warna dasar teks jadi putih */
+}
+
+/* 3. Merapikan teks di dalam Hero (Update warna teks jadi putih/terang) */
+.hero-content .subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #f0f0f0;
+}
+
+.hero-content .title {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: #ffffff; /* Pastikan judul benar-benar putih */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5); /* Tambahan efek bayangan teks agar lebih elegan */
+}
+
+.hero-content .scroll-text {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #f0f0f0;
+    animation: bounce 2s infinite;
+}
+
+/* 3. Merapikan teks di dalam Hero */
+.hero-content .subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.hero-content .title {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.hero-content .scroll-text {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    animation: bounce 2s infinite; /* Animasi sederhana */
+}
+
+/* Animasi naik-turun untuk teks 'Scroll' */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* 4. Styling Countdown Section */
+.countdown-section {
+    padding: 80px 20px; /* Memberi ruang bernapas (atas-bawah 80px, kiri-kanan 20px) */
+    text-align: center;
+    background-color: #ffffff; /* Warna background putih */
+}
+
+.countdown-section h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.subtitle-text {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* Mengatur wadah kotak waktu */
+.timer-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Jarak antar kotak waktu */
+    flex-wrap: wrap; /* PENTING: Jika layar HP terlalu kecil, kotak akan otomatis turun ke bawah, tidak terpotong */
+}
+
+/* Desain kotak waktu */
+.time-box {
+    background-color: #e8ecef;
+    padding: 20px;
+    border-radius: 10px; /* Membuat sudut kotak melengkung */
+    min-width: 80px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Bayangan tipis agar terlihat seperti kartu */
+}
+
+.time-box span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.time-box p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* =========================================
+   5. Styling Section Mempelai (FLEXBOX)
+   ========================================= */
+.couple-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #f9f9f9; /* Abu-abu sangat terang sebagai pembeda */
+}
+
+.couple-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* Jarak antara Pria, Hati, dan Wanita */
+    margin-top: 40px;
+    flex-wrap: wrap; /* Jika di HP, mereka akan susun ke bawah */
+}
+
+.person {
+    flex: 1; /* Biar lebar kotaknya seimbang */
+    min-width: 250px;
+}
+
+/* Lingkaran untuk foto profil */
+.photo-profile {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* Membuat foto menjadi lingkaran sempurna */
+    
+    /* Ini adalah kunci agar wajah tidak gepeng tertarik! */
+    object-fit: cover; 
+    object-position: center top; /* Fokuskan potongan ke area tengah-atas (wajah) */
+    
+    margin: 0 auto 20px;
+    display: block;
+    
+    /* Tambahan efek visual agar lebih premium */
+    border: 5px solid #ffffff; /* Bingkai putih di sekeliling foto */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Bayangan lembut */
+}
+
+.person h3 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.heart {
+    font-size: 3rem;
+    color: #e74c3c; /* Warna merah hati */
+}
+
+/* =========================================
+   6. Styling Section Galeri (GRID)
+   ========================================= */
+.gallery-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+/* Kekuatan CSS Grid! */
+.gallery-grid {
+    display: grid;
+    /* Penjelasan: Buat kolom otomatis. Minimal lebar 250px, maksimal 1 bagian penuh (1fr) */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px; /* Jarak antar foto */
+    margin-top: 40px;
+    max-width: 1000px; /* Lebar maksimal galeri agar tidak terlalu melar di layar besar */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Kotak foto di galeri */
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Rahasia agar foto tidak gepeng meski beda ukuran */
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek hover (saat kursor diarahkan ke foto) */
+.gallery-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   7. Styling Lokasi & RSVP
+   ========================================= */
+.location-section, .rsvp-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.rsvp-section {
+    background-color: #ffffff; /* Pembeda warna background */
+}
+
+/* Membatasi lebar peta agar rapi di laptop */
+.map-container {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden; /* Agar sudut iframe ikut melengkung */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Tombol WhatsApp */
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25D366; /* Warna khas WhatsApp */
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none; /* Menghilangkan garis bawah link */
+    border-radius: 50px;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+    transform: translateY(-3px); /* Tombol sedikit naik saat di-hover */
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #2c3e50;
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   8. Styling Tombol Musik (MENGAMBANG)
+   ========================================= */
+.music-btn {
+    position: fixed; /* Membuat tombol diam di tempat walau di-scroll */
+    bottom: 20px;
+    right: 20px;
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 1000; /* Memastikan tombol selalu berada di lapisan paling atas */
+}
+
+/* =========================================
+   9. Media Queries (Khusus Layar HP / Mobile)
+   ========================================= */
+@media screen and (max-width: 768px) {
+    /* Mengubah susunan mempelai jadi vertikal (atas-bawah) */
+    .couple-container {
+        flex-direction: column; 
+        gap: 20px; /* Jaraknya kita perkecil sedikit agar pas di HP */
+    }
+
+    /* (Opsional) Memperkecil ukuran font judul di HP agar lebih rapi */
+    .hero-content .title {
+        font-size: 2.5rem;
+    }
+}
+
+/* =========================================
+   10. Animasi Fade-In saat di-scroll
+   ========================================= */
+
+/* Kondisi awal: Elemen transparan dan posisinya turun 50px */
+.fade-in {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Kondisi akhir: Elemen terlihat jelas dan kembali ke posisi asli */
+.fade-in.appear {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   11. Styling Lightbox Modal
+   ========================================= */
+.lightbox-modal {
+    display: none; /* Disembunyikan secara default, nanti dimunculkan JS */
+    position: fixed;
+    z-index: 9999; /* Z-index super tinggi agar menutupi tombol musik & navigasi */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Latar hitam transparan 90% */
+    
+    /* Flexbox untuk memposisikan gambar pop-up pas di tengah */
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90vh; /* Maksimal tingginya 90% layar agar tidak terpotong */
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    animation: zoomIn 0.3s ease; /* Animasi pop-up ringan */
+}
+
+/* Keyframes untuk animasi pop-up */
+@keyframes zoomIn {
+    from {transform: scale(0.8); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+/* Tombol Tutup (X) */
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-lightbox:hover {
+    color: #bbb;
+}
+
+/* =========================================
+   12. Styling Buku Tamu (Ucapan & Doa)
+   ========================================= */
+.wishes-section {
+    padding: 80px 20px;
+    background-color: #f0f4f8; /* Warna abu-abu kebiruan yang sangat lembut */
+    text-align: center;
+}
+
+.wishes-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left; /* Kembalikan teks di dalam kotak ke rata kiri */
+}
+
+/* Desain Kotak Form */
+.wishes-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.wishes-form input,
+.wishes-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: #f9f9f9;
+}
+
+.wishes-form input:focus,
+.wishes-form textarea:focus {
+    outline: none;
+    border-color: #2c3e50; /* Garis tepi berubah gelap saat lagi mengetik */
+    background-color: #ffffff;
+}
+
+.btn-submit {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #1a252f;
+    transform: translateY(-2px);
+}
+
+/* Area Daftar Ucapan yang bisa di-scroll */
+.wishes-list {
+    max-height: 350px;
+    overflow-y: auto; /* Munculkan scrollbar otomatis jika pesan banyak */
+    padding-right: 10px;
+}
+
+/* Desain Card Ucapan */
+.wish-item {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-left: 4px solid #2c3e50; /* Aksen garis tebal di sebelah kiri */
+}
+
+.wish-item h4 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.wish-item p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.wish-time {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Mempercantik bentuk Scrollbar bawaan browser */
+.wishes-list::-webkit-scrollbar {
+    width: 6px;
+}
+.wishes-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
